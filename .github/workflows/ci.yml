@@ -1,0 +1,46 @@
+name: Test automation CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  cucumber-playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run tests
+        run: npm run test:ci
+        env:
+          FOP_EMAIL: ${{ secrets.FOP_EMAIL }}
+          FOP_PASSWORD: ${{ secrets.FOP_PASSWORD }}
+          BASE_URL: https://new.fophelp.pro
+          CI: "true"
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-html-report
+          path: reports/cucumber-report.html
+          if-no-files-found: warn
+          retention-days: 30

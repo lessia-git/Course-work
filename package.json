@@ -1,0 +1,30 @@
+{
+  "name": "course-work-playwright",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cucumber.js + Playwright test automation for FOP Help",
+  "scripts": {
+    "pretest": "node -e \"require('fs').mkdirSync('reports',{recursive:true})\"",
+    "test": "cucumber-js",
+    "test:ci": "cucumber-js",
+    "test:api": "cucumber-js features/api",
+    "test:e2e": "cucumber-js features/e2e",
+    "test:integration": "cucumber-js features/integration",
+    "test:headed": "cross-env HEADED=true cucumber-js features/e2e",
+    "report:open": "node -e \"require('child_process').exec(process.platform==='win32'?'start reports/cucumber-report.html':'open reports/cucumber-report.html')\""
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "@cucumber/html-formatter": "^21.7.0",
+    "@cucumber/pretty-formatter": "^1.0.1",
+    "@playwright/test": "^1.51.0",
+    "@types/node": "^22.13.10",
+    "cross-env": "^7.0.3",
+    "playwright": "^1.51.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
